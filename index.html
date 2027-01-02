@@ -177,7 +177,7 @@ const tgt=[0,0],drift=dt=>{const k=1-Math.exp(-dt*4);for(const i of[0,1]){mouse[
 // our own results, traced from the real chart: what the odds said we should make, and what we actually made
 const bets=$('bets'),CN=EXP.length;let ct=0,cs=-1,cd='',ch0=null;
 const chartAt=(a,f)=>{const i=Math.min(CN-2,Math.floor(f)),u=f-i;return a[i]+(a[i+1]-a[i])*u};
-const NOTE=[[38,'A bumpy start',-1],[115,'A rough patch',1],[178,'Actual profit',1],[128,'Closing line value',-1,1]];
+const NOTE=[[38,'Early variance',-1],[115,'Drawdown',1],[178,'Actual profit',1],[128,'Closing line value',-1,1]];
 const drawChart=()=>{const w=bets.clientWidth,h=bets.clientHeight,f=ease2(ct)*(CN-1),key=[f.toFixed(2),cs,w,h].join();if(key===cd||!w)return;cd=key;const[x]=fit(bets),nar=w<620,L=6,Rr=nar?46:86,T=34,Bt=34,X=i=>L+i/(CN-1)*(w-L-Rr),Y=v=>h-Bt-v/100*(h-T-Bt),end=Math.floor(f);
 // faint graph paper
 x.strokeStyle='#ffe3cf12';x.lineWidth=1;x.beginPath();for(let k=0;k<=4;k++){const y=Math.round(Y(k*25))+.5;x.moveTo(L,y);x.lineTo(w-Rr,y)}for(let k=1;k<=5;k++){const a=Math.round(X(k*(CN-1)/5))+.5;x.moveTo(a,T);x.lineTo(a,h-Bt)}x.stroke();x.strokeStyle='#ffe3cf55';x.beginPath();x.moveTo(L,Y(0));x.lineTo(w-Rr,Y(0));x.stroke();
